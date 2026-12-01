@@ -50,9 +50,9 @@ https://youtu.be/oeBOw0o7HhY
 
 ## 🎬 Vídeo do MVP (Entrega C3)
 
-Vídeo publicado no YouTube com a apresentação do MVP do sistema Rota Segura, demonstrando o sistema em funcionamento:
+Vídeo publicado no YouTube com a apresentação do MVP do sistema, chamado Rota Segura, demonstrando o sistema em funcionamento:
 
-
+https://youtu.be/taxAnhlzsW8
 
 ---
 

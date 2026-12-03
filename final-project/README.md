@@ -78,32 +78,38 @@ FastAPI (um processo, porta 8000)
 
 ```
 PI4C3/
-├── frontend-next/              origem das alterações de UI (Next.js)
+├── frontend-next/               # origem das alterações de UI (Next.js)
 │   ├── app/
 │   ├── components/
 │   ├── lib/
 │   ├── .gitignore
 │   └── package.json
 └── final-project/
-    ├── run.py                  inicia a aplicação (uvicorn)
-    ├── .env.example            modelo de configuração
+    ├── run.py                   # inicia a aplicação (uvicorn)
+    ├── vercel.json              # configuração de build e rotas para deploy na Vercel
+    ├── pyproject.toml           # configuração do projeto e execução do pytest
+    ├── requirements.txt         # dependências Python da API para deploy
+    ├── .env.example             # modelo de configuração
     ├── scripts/
-    │   └── exportar_ui.py      build do Next + publicação em ui/
-    ├── ui/                     export estático gerado (não editar)
-    └── app/                    pacote Python (API)
-        ├── main.py             app FastAPI, rotas /api e mount da UI
-        ├── config.py           variáveis de ambiente e defaults
-        ├── db.py               pool psycopg e filtros SQL
-        ├── catalogo.py         UFs e municípios (cache)
-        ├── estatisticas.py     agregados por município + alternativa
-        ├── perfil.py           período, gênero e evolução anual
-        ├── categorias.py       agrupamento de eventos em categorias
-        ├── panorama.py         agregações nacionais (cache)
-        ├── llm.py              cliente Groq + montagem do prompt
-        ├── briefing.py         fallback fundamentado nos dados
-        ├── contexto.py         compromisso fixo x destino flexível
-        ├── markdown_render.py  Markdown seguro para HTML
-        ├── cache.py            cache TTL com single-flight
+    │   └── exportar_ui.py       # build do Next + publicação em ui/
+    ├── tests/                   # testes unitários e avaliações da IA (C3)
+    │   ├── test_contexto.py     # testes das regras de contexto (fixo x flexível)
+    │   └── test_avaliacao_ia.py # evals automatizados da resposta do LLM
+    ├── ui/                      # export estático gerado (não editar)
+    └── app/                     # pacote Python (API)
+        ├── main.py              # app FastAPI, rotas /api e mount da UI
+        ├── config.py            # variáveis de ambiente e defaults
+        ├── db.py                # pool psycopg e filtros SQL
+        ├── catalogo.py          # UFs e municípios (cache)
+        ├── estatisticas.py      # agregados por município + alternativa
+        ├── perfil.py            # período, gênero e evolução anual
+        ├── categorias.py        # agrupamento de eventos em categorias
+        ├── panorama.py          # agregações nacionais (cache)
+        ├── llm.py               # cliente Groq + montagem do prompt
+        ├── briefing.py          # fallback fundamentado nos dados
+        ├── contexto.py          # compromisso fixo x destino flexível
+        ├── markdown_render.py   # Markdown seguro para HTML
+        ├── cache.py             # cache TTL com single-flight
         └── requirements.txt
 ```
 

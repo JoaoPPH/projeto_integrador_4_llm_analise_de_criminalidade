@@ -175,6 +175,10 @@ O dashboard abrirá automaticamente no navegador no endereço `http://localhost:
 
 ## 🧪 Testes Unitários e Avaliação da IA
 
+> **Entrega C3 (MVP — Rota Segura):** Os testes e *evals* da C3 encontram-se em [`final-project/tests`](./final-project/tests). A explicação de como executá-los e os resultados obtidos estão documentados em [`final-project/README.md`](./final-project/README.md).
+
+### Versão Anterior — Entrega C2 (Streamlit + N8N)
+
 ### Como executar os testes unitários
 
 **1.** Abra o projeto no VS Code e abra um terminal na pasta principal do repositório.

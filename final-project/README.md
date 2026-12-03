@@ -419,3 +419,62 @@ produção; a versão publicada é o export em `ui/`. Consulte o
 
 As recomendações são orientativas, derivam de dados históricos e não substituem
 o bom senso nem as orientações das autoridades de segurança locais.
+
+---
+
+## Testes automatizados e avaliações da IA (Evals)
+
+Os testes foram desenvolvidos utilizando o framework Pytest, com o objetivo de validar regras de negócio do sistema e avaliar a qualidade das respostas geradas pela LLM.
+
+### Testes unitários
+
+Arquivo: `tests/test_contexto.py`
+
+| Teste | Objetivo | Resultado |
+| --- | --- | --- |
+| test_compromisso_fixo | Impedir a sugestão de outra cidade quando existe um compromisso fixo. | PASSED |
+| test_destino_flexivel | Permitir a sugestão de outra cidade quando o destino é flexível e o usuário aceita alternativas. | PASSED |
+
+Os testes unitários são independentes do banco de dados e da API do Groq.
+
+### Avaliações da IA (Evals)
+
+Arquivo: `tests/test_avaliacao_ia.py`
+
+As avaliações utilizam dados fictícios controlados, contendo 100 ocorrências, sendo 80 furtos e 20 roubos, considerando uma viagem de turismo, com crianças, no período noturno e utilizando transporte público.
+
+| Avaliação | Critério | Resultado |
+| --- | --- | --- |
+| test_personalizacao | Presença de informações sobre acompanhantes, período e transporte na resposta. | PASSED |
+| test_consistencia | Presença dos valores numéricos e dos tipos de ocorrências fornecidos. | PASSED |
+
+As avaliações foram executadas utilizando a API real do Groq, sem respostas simuladas.
+
+### Execução dos testes
+
+A partir da raiz do repositório, com o ambiente virtual ativo e as dependências da aplicação instaladas:
+
+```powershell
+python -m pip install pytest==8.3.5
+python -m pytest final-project/tests/test_contexto.py -v
+python -m pytest final-project/tests/test_avaliacao_ia.py -v
+```
+
+Para executar as evals, é necessário configurar uma chave válida do Groq no arquivo `.env` da pasta `final-project`.
+
+### Resultados obtidos
+
+Data da execução: 03/12/2026.
+
+| Categoria | Aprovados | Falhas | Tempo |
+| --- | --- | --- | --- |
+| Testes unitários | 2 | 0 | 0,08 s |
+| Evals da IA | 2 | 0 | 3,46 s |
+| Total | 4 | 0 | 3,54 s |
+
+Todos os testes da C3 foram aprovados nas execuções realizadas.
+
+### Limitações
+
+As evals verificam a presença de termos e valores esperados em um cenário controlado. Não garantem a ausência de alucinações ou a precisão integral das respostas. Os resultados podem variar devido à natureza não determinística da LLM e à disponibilidade da API externa. O cache da aplicação também permite o reaproveitamento da resposta entre avaliações.
+
